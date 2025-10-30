@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore and Travel</title>
+
+  <!-- 🔹 Підключення CSS -->
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header__container">
+      <div class="header__logo">🌍</div>
+
+      <nav class="header__nav" id="navbar">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="#">Home</a></li>
+          <li class="nav__item"><a href="#">Destinations</a></li>
+          <li class="nav__item"><a href="#">About</a></li>
+          <li class="nav__item"><a href="#">Partner</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__buttons">
+        <button class="btn btn--login">Login</button>
+        <button class="btn btn--register">Register</button>
+      </div>
+
+      <!-- Hamburger menu -->
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero__content fade-in">
+        <h1 class="hero__title slide-up">Explore and Travel</h1>
+        <form class="hero__form">
+          <div class="form__group">
+            <label>Location</label>
+            <select><option>Select</option></select>
+          </div>
+          <div class="form__group">
+            <label>Activity</label>
+            <select><option>Select</option></select>
+          </div>
+          <div class="form__group">
+            <label>Grade</label>
+            <select><option>Select</option></select>
+          </div>
+          <div class="form__group">
+            <label>Date</label>
+            <select><option>Select</option></select>
+          </div>
+          <button class="btn btn--primary pulse">Explore</button>
+        </form>
+      </div>
+
+      <div class="hero__image slide-in-right">
+        <img src="images/2.jpg" alt="Travel illustration">
+      </div>
+    </section>
+
+    <!-- Explore Section -->
+    <section class="explore fade-in">
+      <div class="explore__content">
+        <h2 class="explore__title">A new way to explore the world</h2>
+        <p class="explore__text">
+          For decades travelers have reached for Lonely Planet books when looking to plan and execute their perfect trip. 
+          Now, they can also let Lonely Planet Experiences lead the way.
+        </p>
+        <button class="btn btn--primary hover-scale">Learn more</button>
+      </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="featured">
+      <div class="featured__header">
+        <h2 class="featured__title">Featured destinations</h2>
+        <a href="#" class="featured__link">View all →</a>
+      </div>
+      <div class="featured__grid">
+        <div class="card hover-up">
+          <img src="images/4.jpg" alt="Raja Ampat">
+          <h3 class="card__title">Raja Ampat</h3>
+          <p class="card__subtitle">Indonesia</p>
+        </div>
+        <div class="card hover-up">
+          <img src="images/5.jpg" alt="Fanjingshan">
+          <h3 class="card__title">Fanjingshan</h3>
+          <p class="card__subtitle">China</p>
+        </div>
+        <div class="card hover-up">
+          <img src="images/6.jpg" alt="Vevey">
+          <h3 class="card__title">Vevey</h3>
+          <p class="card__subtitle">Switzerland</p>
+        </div>
+        <div class="card hover-up">
+          <img src="images/4.jpg" alt="Skadar">
+          <h3 class="card__title">Skadar</h3>
+          <p class="card__subtitle">Montenegro</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 Explore and Travel. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navbar = document.getElementById('navbar');
+    hamburger.addEventListener('click', () => {
+      navbar.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+  </script>
+  <script>
+// ---------- Data ----------
+const destinations = [
+  { id: 1, name: "Raja Ampat", country: "Indonesia", price: 1200, days: 7, rating: 4.9, image: "images/3.jpg" },
+  { id: 2, name: "Fanjingshan", country: "China", price: 950, days: 5, rating: 4.6, image: "images/4.jpg" },
+  { id: 3, name: "Vevey", country: "Switzerland", price: 1800, days: 6, rating: 4.8, image: "images/5.jpg" },
+  { id: 4, name: "Skadar", country: "Montenegro", price: 800, days: 4, rating: 4.5, image: "images/6.jpg" }
+];
+
+// ---------- DOM Elements ----------
+const grid = document.querySelector('.featured__grid');
+const header = document.querySelector('.featured__header');
+
+header.insertAdjacentHTML('beforeend', `
+  <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+    <input type="text" id="searchInput" placeholder="Search destination..." style="padding:5px;">
+    <select id="sortSelect" style="padding:5px;">
+      <option value="">Sort by...</option>
+      <option value="price">Price</option>
+      <option value="rating">Rating</option>
+    </select>
+    <button id="countBtn" style="padding:5px 10px;">Total Price</button>
+    <span id="totalPrice" style="font-weight:bold; margin-left:10px;"></span>
+  </div>
+`);
+
+function renderList(data) {
+  grid.innerHTML = "";
+  data.map(item => {
+    grid.insertAdjacentHTML('beforeend', `
+      <div class="card hover-up">
+        <img src="${item.image}" alt="${item.name}">
+        <h3 class="card__title">${item.name}</h3>
+        <p class="card__subtitle">${item.country}</p>
+        <p>💰 ${item.price}$ | ⭐ ${item.rating} | 📅 ${item.days} days</p>
+      </div>
+    `);
+  });
+}
+renderList(destinations);
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  const value = e.target.value.toLowerCase();
+  const filtered = destinations.filter(dest => 
+    dest.name.toLowerCase().includes(value) ||
+    dest.country.toLowerCase().includes(value)
+  );
+  renderList(filtered);
+});
+
+document.getElementById('sortSelect').addEventListener('change', (e) => {
+  const field = e.target.value;
+  if (!field) return renderList(destinations);
+  
+  const sorted = [...destinations].sort((a, b) => a[field] - b[field]);
+  renderList(sorted);
+}); 
+
+document.getElementById('countBtn').addEventListener('click', () => {
+  const total = destinations.reduce((sum, item) => sum + item.price, 0);
+  document.getElementById('totalPrice').textContent = `Total: $${total}`;
+});
+</script>
+</body>
+</html>
